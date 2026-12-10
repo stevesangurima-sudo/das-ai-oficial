@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>DAS AI — Tu asistente personal</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111f;
+      --panel: #101e31;
+      --panel2: #14253b;
+      --blue: #398cff;
+      --cyan: #54d7ed;
+      --text: #edf5ff;
+      --muted: #9aacc2;
+      --border: rgba(150,190,230,.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% -20%, #16375c, var(--bg) 60%);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+    }
+    button { font: inherit; cursor: pointer; }
+    .hidden { display: none !important; }
+    .screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .login-card {
+      width: min(100%, 430px);
+      padding: 38px 30px;
+      text-align: center;
+      background: rgba(16,30,49,.92);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      box-shadow: 0 25px 90px #0008;
+    }
+    .logo {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      font-size: 29px;
+      font-weight: 800;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      color: #061322;
+      box-shadow: 0 0 35px #398cff55;
+    }
+    h1 { margin: 0; font-size: 34px; letter-spacing: 1px; }
+    .gradient {
+      background: linear-gradient(90deg,#58a4ff,#5ce0ec);
+      color: transparent;
+      background-clip: text;
+    }
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 13px 0 25px;
+    }
+    .google-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      padding: 15px;
+      background: #f4f7fb;
+      color: #152238;
+      font-weight: 700;
+    }
+    .google-btn:disabled { opacity: .6; cursor: wait; }
+    #loginError {
+      color: #ff9d9d;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 15px;
+    }
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+    }
+    aside {
+      padding: 24px 18px;
+      background: #0b1728;
+      border-right: 1px solid var(--border);
+    }
+    .brand { font-size: 22px; font-weight: 800; margin: 4px 8px 35px; }
+    .brand span { color: var(--cyan); }
+    .side-label {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      margin: 24px 9px 12px;
+    }
+    .side-item {
+      padding: 12px;
+      border-radius: 10px;
+      color: #dceaff;
+      background: var(--panel);
+      margin-bottom: 8px;
+    }
+    .profile {
+      margin-top: 35px;
+      padding: 13px;
+      background: var(--panel);
+      border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+    .profile small { color: var(--muted); }
+    .logout {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px;
+      color: #ffb4b4;
+      background: #351d2b;
+      border: 1px solid #663044;
+      border-radius: 10px;
+    }
+    main { min-width: 0; padding: 28px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+    .topbar h2 { margin: 0; font-size: 20px; }
+    .status { color: #8ce5bd; font-size: 13px; }
+    .welcome {
+      max-width: 850px;
+      margin: 11vh auto 0;
+      text-align: center;
+    }
+    .robot {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 25px;
+      display: grid;
+      place-items: center;
+      border-radius: 36px;
+      font-size: 58px;
+      background: linear-gradient(145deg,#153b61,#10243a);
+      border: 1px solid #398cff66;
+      box-shadow: 0 0 55px #398cff33;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .welcome h1 { font-size: clamp(28px,4vw,43px); }
+    .welcome p { color: var(--muted); line-height: 1.7; }
+    .notice {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 17px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media(max-width:760px) {
+      .app { grid-template-columns: 1fr; }
+      aside { border-right: 0; border-bottom: 1px solid var(--border); }
+      .brand { margin-bottom: 15px; }
+      .side-label { margin-top: 15px; }
+      .profile { margin-top: 15px; }
+      main { padding: 20px; }
+      .welcome { margin-top: 9vh; }
+    }
+  </style>
+</head>
+<body>
+  <section id="loginScreen" class="screen">
+    <div class="login-card">
+      <div class="logo">D</div>
+      <h1>DAS <span class="gradient">AI</span></h1>
+      <p class="subtitle">
+        Tu espacio personal de inteligencia artificial.<br>
+        Inicia sesión para comenzar.
+      </p>
+      <button id="googleLogin" class="google-btn">
+        🌐 Continuar con Google
+      </button>
+      <div id="loginError" role="alert"></div>
+    </div>
+  </section>
+
+  <section id="appScreen" class="app hidden">
+    <aside>
+      <div class="brand">DAS <span>AI</span></div>
+      <div class="side-label">ESPACIO PERSONAL</div>
+      <div class="side-item">✦ Nuevo asistente</div>
+      <div class="side-item">◷ Historial</div>
+      <div class="side-item">⚙ Configuración</div>
+      <div class="profile">
+        <small>Sesión iniciada como</small>
+        <div id="userName">Usuario</div>
+        <small id="userEmail"></small>
+        <button id="logoutBtn" class="logout">Cerrar sesión</button>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <h2>Tu espacio de trabajo</h2>
+        <span class="status">● Cuenta conectada</span>
+      </header>
+      <section class="welcome">
+        <div class="robot">🤖</div>
+        <h1>Bienvenido a <span class="gradient">DAS AI</span></h1>
+        <p>Tu espacio personal está preparado.</p>
+        <div class="notice">
+          La conexión del asistente se configurará en la siguiente etapa.
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyA19a8ZQmRgEONx2gb7yG3j0ONS6_8dGw",
+        authDomain: "das-ai-d1482.firebaseapp.com",
+        projectId: "das-ai-d1482",
+        storageBucket: "das-ai-d1482.firebasestorage.app",
+        messagingSenderId: "692235084296",
+        appId: "1:692235084296:web:a1c806265fe483003927bd",
+        measurementId: "G-3ETDD1KZ20"
+      };
+
+      const loginScreen = document.getElementById("loginScreen");
+      const appScreen = document.getElementById("appScreen");
+      const loginButton = document.getElementById("googleLogin");
+      const loginError = document.getElementById("loginError");
+
+      try {
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const provider = new firebase.auth.GoogleAuthProvider();
+
+        provider.setCustomParameters({ prompt: "select_account" });
+
+        loginButton.addEventListener("click", async () => {
+          loginError.textContent = "";
+          loginButton.disabled = true;
+          loginButton.textContent = "Conectando con Google...";
+          try {
+            await auth.signInWithRedirect(provider);
+          } catch (error) {
+            loginError.textContent = "No se pudo iniciar sesión: " + error.message;
+            loginButton.disabled = false;
+            loginButton.textContent = "🌐 Continuar con Google";
+          }
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", async () => {
+          await auth.signOut();
+        });
+
+        auth.onAuthStateChanged(user => {
+          if (user) {
+            loginScreen.classList.add("hidden");
+            appScreen.classList.remove("hidden");
+            document.getElementById("userName").textContent =
+              user.displayName || "Usuario";
+            document.getElementById("userEmail").textContent =
+              user.email || "";
+          } else {
+            appScreen.classList.add("hidden");
+            loginScreen.classList.remove("hidden");
+            loginButton.disabled = false;
+            loginButton.textContent = "🌐 Continuar con Google";
+          }
+        });
+
+        auth.getRedirectResult().catch(error => {
+          loginError.textContent = "Error de acceso: " + error.message;
+        });
+      } catch (error) {
+        loginError.textContent =
+          "No se pudo inicializar Firebase. Revisa la configuración: " +
+          error.message;
+      }
+    })();
+  </script>
+</body>
+</html>
